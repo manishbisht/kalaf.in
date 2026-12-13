@@ -17,13 +17,13 @@
   "marketplace_returns": {
     "flipkart": {
       "return_days": 10,
-      "checked": "2026-11-15",
+      "checked": "2026-12-13",
       "return_fees": "free",
       "return_method": "pickup"
     },
     "meesho": {
       "return_days": 7,
-      "checked": "2026-11-15"
+      "checked": "2026-12-13"
     }
   },
   "marketplace_delivery": {

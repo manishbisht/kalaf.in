@@ -17,9 +17,11 @@ const FASTEST = Math.min(PANT_DAYS, DUPATTA_DAYS);
 const SLOWEST = Math.max(PANT_DAYS, DUPATTA_DAYS);
 const DAY_RANGE = FASTEST === SLOWEST ? `${FASTEST}` : `${FASTEST}–${SLOWEST}`;
 
-// "When we last checked (15 Nov 2026), our listings showed a 10-day return on
+// "When we last checked (13 Dec 2026), our listings showed a 10-day return on
 // Flipkart and a 7-day return on Meesho. " from the products repo; the same
-// numbers go in the product pages' structured data (src/seo).
+// numbers go in the product pages' structured data (src/seo). Amazon's window
+// couldn't be checked, so the text says it follows Amazon's policy and no
+// number is stated for it.
 const MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ");
 
 // " Meesho shows no delivery charge on our dupattas (checked 15 Nov 2026)."
@@ -52,7 +54,7 @@ function returnWindows() {
         .sort()[0];
     if (!parts.length || !checked) return "";
     const when = formatDate(checked);
-    return `When we last checked (${when}), our listings showed ${parts.join(" and ")}. `;
+    return `When we last checked (${when}), our listings showed ${parts.join(" and ")}. On Amazon, returns follow Amazon's own policy. `;
 }
 
 export const data: PolicyData = {
@@ -61,7 +63,7 @@ export const data: PolicyData = {
     ornament: "नियम",
     summary:
         "Our pant is sold on Flipkart, and our dupattas on Flipkart, Meesho and Amazon. We pack and dispatch from Jaipur; the marketplace delivers and handles returns under its own policy.",
-    updated: "14 Nov 2026",
+    updated: "13 Dec 2026",
     readTime: "2 min read",
     promises: [
         {
