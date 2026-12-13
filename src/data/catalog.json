@@ -925,7 +925,8 @@
                     "price": 1000,
                     "prices": {
                         "flipkart": 1000,
-                        "meesho": 1074
+                        "meesho": 1074,
+                        "amazon": 1000
                     },
                     "mrp": 1500,
                     "images": [
@@ -960,7 +961,8 @@
                     },
                     "links": {
                         "flipkart": "https://www.flipkart.com/product/p/itme?pid=DUPHTKEBWDHBSCBS",
-                        "meesho": "https://www.meesho.com/s/p/j04eah"
+                        "meesho": "https://www.meesho.com/s/p/j04eah",
+                        "amazon": "https://www.amazon.in/dp/B0HVV49YLF"
                     },
                     "sizeLinks": null,
                     "stock": 10
@@ -998,7 +1000,8 @@
                     "price": 949,
                     "prices": {
                         "flipkart": 949,
-                        "meesho": 1074
+                        "meesho": 1074,
+                        "amazon": 1000
                     },
                     "mrp": 1500,
                     "images": [
@@ -1033,7 +1036,8 @@
                     },
                     "links": {
                         "flipkart": "https://www.flipkart.com/product/p/itme?pid=DUPHSQBQJCWDF3FX",
-                        "meesho": "https://www.meesho.com/s/p/itzfl1"
+                        "meesho": "https://www.meesho.com/s/p/itzfl1",
+                        "amazon": "https://www.amazon.in/dp/B0HVVB16JP"
                     },
                     "sizeLinks": null,
                     "stock": 10
