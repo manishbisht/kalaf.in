@@ -107,7 +107,7 @@ const STATIC_PAGES: Record<
     [ROUTES.trackOrder]: {
         title: "Track Your Order",
         description:
-            "Bought a Kalaf piece on Flipkart or Meesho? Track it from your order page on the marketplace you bought from.",
+            "Bought a Kalaf piece on Flipkart, Meesho or Amazon? Track it from your order page on the marketplace you bought from.",
     },
     [ROUTES.contact]: {
         title: "Contact Us",
@@ -148,14 +148,14 @@ const COLLECTION_HEAD: Record<
     dupattas: {
         title: "Bandhani Dupattas from Jaipur",
         description:
-            "Bandhani and leheriya dupattas from Jaipur, with and without a gota border. Full length, in every colour, on Flipkart and Meesho.",
+            "Bandhani and leheriya dupattas from Jaipur, with and without a gota border. Full length, in every colour, on Flipkart, Meesho and Amazon.",
     },
 };
 
 const HOME = {
     title: `${BRAND.name} — Cotton Trousers & Bandhani Dupattas from Jaipur`,
     description:
-        "Kalaf is a Jaipur fashion label: relaxed 100% cotton trousers and bandhani and leheriya dupattas. Buy on Flipkart and Meesho.",
+        "Kalaf is a Jaipur fashion label: relaxed 100% cotton trousers and bandhani and leheriya dupattas. Buy on Flipkart, Meesho and Amazon.",
 };
 
 const SHOP_ALL = {

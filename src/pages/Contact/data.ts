@@ -94,7 +94,7 @@ export const data: PolicyData = {
                 {
                     kind: "list",
                     items: [
-                        "The marketplace (Flipkart or Meesho).",
+                        "The marketplace (Flipkart, Meesho or Amazon).",
                         "The order ID, copied from your orders on the marketplace.",
                         "What you need, with a photo if something's wrong.",
                     ],
@@ -107,7 +107,7 @@ export const data: PolicyData = {
             body: [
                 {
                     kind: "p",
-                    text: "Returns and exchanges are handled by the marketplace you bought from. Start from your orders on Flipkart or Meesho; the Shipping & returns page explains how. If you've tried there and hit a wall, write to us and we'll follow it up.",
+                    text: "Returns and exchanges are handled by the marketplace you bought from. Start from your orders on Flipkart, Meesho or Amazon; the Shipping & returns page explains how. If you've tried there and hit a wall, write to us and we'll follow it up.",
                 },
             ],
         },

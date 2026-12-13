@@ -6,7 +6,7 @@ export const data: PolicyData = {
     title: "Privacy policy",
     ornament: "गोपनीय",
     summary:
-        "kalaf.in has no accounts, no checkout and no sign-up forms. Your purchase data sits with Flipkart or Meesho. We hold very little ourselves, and we don't sell any of it.",
+        "kalaf.in has no accounts, no checkout and no sign-up forms. Your purchase data sits with Flipkart, Meesho or Amazon. We hold very little ourselves, and we don't sell any of it.",
     updated: "14 Nov 2026",
     readTime: "4 min read",
     sections: [
@@ -16,7 +16,7 @@ export const data: PolicyData = {
             body: [
                 {
                     kind: "p",
-                    text: `kalaf.in is run by ${BRAND.legalName}, a ${BRAND.constitution.toLowerCase()} based in ${BRAND.location} (GSTIN ${BRAND.gstin}). We make and sell Kalaf products through Flipkart and Meesho.`,
+                    text: `kalaf.in is run by ${BRAND.legalName}, a ${BRAND.constitution.toLowerCase()} based in ${BRAND.location} (GSTIN ${BRAND.gstin}). We make and sell Kalaf products through Flipkart, Meesho and Amazon.`,
                 },
             ],
         },
@@ -81,7 +81,7 @@ export const data: PolicyData = {
                 },
                 {
                     kind: "p",
-                    text: "When you tap a Buy button or a social link, you leave kalaf.in. Flipkart, Meesho, Instagram, Facebook, LinkedIn, X and WhatsApp each handle your data under their own policies.",
+                    text: "When you tap a Buy button or a social link, you leave kalaf.in. Flipkart, Meesho, Amazon, Instagram, Facebook, LinkedIn, X and WhatsApp each handle your data under their own policies.",
                 },
             ],
         },
@@ -113,7 +113,7 @@ export const data: PolicyData = {
                 },
                 {
                     kind: "p",
-                    text: "Email us and we'll acknowledge your request within 48 hours. For data held by Flipkart or Meesho, contact them directly.",
+                    text: "Email us and we'll acknowledge your request within 48 hours. For data held by Flipkart, Meesho or Amazon, contact them directly.",
                 },
             ],
             callout: { label: "Write to", value: BRAND.email },

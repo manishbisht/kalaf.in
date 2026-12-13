@@ -6,7 +6,7 @@ export const data: PolicyData = {
     title: "Terms of use",
     ornament: "नियम",
     summary:
-        "Straightforward rules for using kalaf.in. Orders are placed on Flipkart or Meesho and follow that marketplace's terms.",
+        "Straightforward rules for using kalaf.in. Orders are placed on Flipkart, Meesho or Amazon and follow that marketplace's terms.",
     updated: "14 Nov 2026",
     readTime: "3 min read",
     sections: [
@@ -40,7 +40,7 @@ export const data: PolicyData = {
             body: [
                 {
                     kind: "p",
-                    text: "You can't buy on kalaf.in itself. Our pant is sold on Flipkart, and our dupattas on Flipkart and Meesho. Payment, order acceptance, delivery, returns and refunds follow the terms of the marketplace you buy from.",
+                    text: "You can't buy on kalaf.in itself. Our pant is sold on Flipkart, and our dupattas on Flipkart, Meesho and Amazon. Payment, order acceptance, delivery, returns and refunds follow the terms of the marketplace you buy from.",
                 },
                 {
                     kind: "p",

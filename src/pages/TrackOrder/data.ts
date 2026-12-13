@@ -6,7 +6,7 @@ export const data: PolicyData = {
     title: "Track order",
     ornament: "पार्सल",
     summary:
-        "Kalaf orders are placed and delivered through Flipkart and Meesho. Each one has its own tracking, so open the marketplace you bought from.",
+        "Kalaf orders are placed and delivered through Flipkart, Meesho and Amazon. Each one has its own tracking, so open the marketplace you bought from.",
     updated: "14 Nov 2026",
     readTime: "1 min read",
     crossLinksHeader: "More guides",

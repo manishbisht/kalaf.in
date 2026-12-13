@@ -68,7 +68,7 @@ export const data: PolicyData = {
             body: [
                 {
                     kind: "p",
-                    text: "When you tap a Buy button, you leave kalaf.in for Flipkart or Meesho. Each sets its own cookies under its own policy. We don't control them and we don't receive that data.",
+                    text: "When you tap a Buy button, you leave kalaf.in for Flipkart, Meesho or Amazon. Each sets its own cookies under its own policy. We don't control them and we don't receive that data.",
                 },
                 {
                     kind: "p",

@@ -48,8 +48,8 @@ export function Footer() {
                         </div>
                         <p className={styles.brandColBody}>
                             Cotton trousers and Rajasthani bandhani and leheriya
-                            dupattas, made in Jaipur. Sold on Flipkart and
-                            Meesho.
+                            dupattas, made in Jaipur. Sold on Flipkart, Meesho
+                            and Amazon.
                         </p>
                         <SocialRow />
                         <div className={styles.askAi}>

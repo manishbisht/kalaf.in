@@ -30,7 +30,7 @@ const FEATURES: Feature[] = [
     {
         num: "06",
         title: "Buy where you shop",
-        body: "No new account to make. Buy on Flipkart, or on Meesho for dupattas, with that marketplace's delivery and returns.",
+        body: "No new account to make. Buy on Flipkart, or on Meesho and Amazon for dupattas, with that marketplace's delivery and returns.",
     },
 ];
 

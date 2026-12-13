@@ -78,7 +78,7 @@ export function Process() {
                     </div>
                     <div className="right">
                         Every Kalaf piece is made and packed in Jaipur in small
-                        batches, then delivered by Flipkart or Meesho.
+                        batches, then delivered by Flipkart, Meesho or Amazon.
                     </div>
                 </div>
 

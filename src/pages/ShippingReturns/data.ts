@@ -60,7 +60,7 @@ export const data: PolicyData = {
     title: "Shipping & returns",
     ornament: "नियम",
     summary:
-        "Our pant is sold on Flipkart, and our dupattas on Flipkart and Meesho. We pack and dispatch from Jaipur; the marketplace delivers and handles returns under its own policy.",
+        "Our pant is sold on Flipkart, and our dupattas on Flipkart, Meesho and Amazon. We pack and dispatch from Jaipur; the marketplace delivers and handles returns under its own policy.",
     updated: "14 Nov 2026",
     readTime: "2 min read",
     promises: [
@@ -87,7 +87,7 @@ export const data: PolicyData = {
             body: [
                 {
                     kind: "p",
-                    text: `Once you order on Flipkart or Meesho, we pack it in Jaipur and hand it to the marketplace's courier. From there, the marketplace handles delivery and tracking.${deliveryNote()}`,
+                    text: `Once you order on Flipkart, Meesho or Amazon, we pack it in Jaipur and hand it to the marketplace's courier. From there, the marketplace handles delivery and tracking.${deliveryNote()}`,
                 },
                 {
                     kind: "list",

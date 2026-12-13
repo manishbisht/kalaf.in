@@ -6,7 +6,7 @@ export const data: PolicyData = {
     title: "Refund policy",
     ornament: "वापसी",
     summary:
-        "Kalaf products are sold through Flipkart and Meesho. Refunds are issued by the marketplace you bought from, under its own return and refund policy.",
+        "Kalaf products are sold through Flipkart, Meesho and Amazon. Refunds are issued by the marketplace you bought from, under its own return and refund policy.",
     updated: "14 Nov 2026",
     readTime: "2 min read",
     promises: [
@@ -33,7 +33,7 @@ export const data: PolicyData = {
             body: [
                 {
                     kind: "p",
-                    text: "Flipkart and Meesho each decide what's returnable and for how long. Your order page shows the exact window for your item. As a rule, a return needs to be:",
+                    text: "Flipkart, Meesho and Amazon each decide what's returnable and for how long. Your order page shows the exact window for your item. As a rule, a return needs to be:",
                 },
                 {
                     kind: "list",

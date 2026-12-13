@@ -52,7 +52,7 @@ export function Nav({ dark = false }: NavProps) {
             <div
                 className={`${styles.announcement} ${dark ? styles.announcementDark : ""}`}
             >
-                Pants on Flipkart · Dupattas on Flipkart &amp; Meesho
+                Pants on Flipkart · Dupattas on Flipkart, Meesho &amp; Amazon
             </div>
         </header>
     );

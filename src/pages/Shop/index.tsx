@@ -155,7 +155,7 @@ export default function Shop() {
                         </div>
                         <p className={styles.intro}>
                             {collection?.intro ??
-                                "Every Kalaf piece, made in Jaipur. Pick one and buy it on Flipkart or Meesho — the marketplace handles delivery and returns."}
+                                "Every Kalaf piece, made in Jaipur. Pick one and buy it on Flipkart, Meesho or Amazon — the marketplace handles delivery and returns."}
                         </p>
                     </div>
                     <nav className={styles.tabs} aria-label="Collections">
