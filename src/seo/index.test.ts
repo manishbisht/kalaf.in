@@ -316,7 +316,9 @@ describe("llmsTxt", () => {
         for (const p of PRODUCTS) expect(txt).toContain(p.title);
         expect(txt).toContain(BUSINESS.gstin);
         expect(txt).toContain(BUSINESS.email);
-        expect(txt).not.toMatch(/Amazon/);
+        // Stores come from live links: dupattas on Amazon, the pant not.
+        expect(txt).toMatch(/Bandhani Dupatta\].*Amazon/);
+        expect(txt).not.toMatch(/Relaxed Trousers\].*Amazon/);
     });
 });
 

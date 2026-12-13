@@ -96,11 +96,16 @@ test("buy buttons are real store links that open in a new tab", async ({
     ).toHaveAttribute("href", /^https:\/\/pants\.kalaf\.in\//);
 });
 
-test("Amazon appears nowhere", async ({ page }) => {
-    for (const path of ["/", "/products", DUPATTA, PANTS, "/faq"]) {
-        await page.goto(path);
-        await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-        const html = await page.content();
-        expect(html, `Amazon on ${path}`).not.toMatch(/amazon/i);
-    }
+test("dupattas link to their Amazon page; the pant has no Amazon button", async ({
+    page,
+}) => {
+    await page.goto(DUPATTA);
+    await expect(
+        page.getByRole("link", { name: /^Buy on Amazon/ })
+    ).toHaveAttribute("href", /^https:\/\/www\.amazon\.in\/dp\/B0[A-Z0-9]{8}$/);
+    await page.goto(PANTS);
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    await expect(
+        page.getByRole("link", { name: /^Buy on Amazon/ })
+    ).toHaveCount(0);
 });

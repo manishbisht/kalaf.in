@@ -34,7 +34,7 @@ node_modules/.bin/playwright test         # browser tests (once: playwright inst
 - **Render must stay pure.** Prerendered pages hydrate, so anything that differs between build and browser (dates, `window`, `navigator`, random values) goes in an effect, not in render.
 - **Never hand-edit generated files**: `src/data/catalog.json`, `src/data/business.json` and `public/catalog/`. Change the products repo or `scripts/sync-catalog.py` and re-sync.
 - **Never commit `dist/`** (gitignored; CI builds it).
-- **No Amazon.** The owner asked (2 Nov 2026) for nothing about Amazon on the site. Don't add an Amazon link, button, filter or mention.
+- **Amazon: dupattas only, from the data.** On 2 Nov 2026 the owner asked for nothing about Amazon; on 13 Dec 2026 he asked for Amazon buy links on the dupattas now live there (brand KALAF). Amazon buttons come only from the products repo (`platforms.amazon.url` = `https://www.amazon.in/dp/<ASIN>`), never hand-typed. The pant isn't on Amazon. Amazon's return window on our listings is unchecked, so the site states none for it.
 - **No fabricated claims.** No made-up reviews, ratings, press, awards, customer counts or certifications. Copy must match the products repo and how Kalaf actually sells.
 - **Commit titles read like a changelog**: CI turns them into release notes.
 
@@ -74,4 +74,5 @@ Root config: `vite.config.ts` (CSS in one file, no `public/` copy for the SSR bu
 - 14 Nov 2026: shop/product UX (size chart, availability and dispatch time, swipe gallery with lightbox, share, sold-out last), buy-click tracking in Clarity, Amazon hidden.
 - 14 Nov 2026: floating WhatsApp chat button and Ask AI links (Claude, ChatGPT, Perplexity) on product pages and in the footer.
 - 14 Nov 2026: Journal (`/journal`, `/journal/:slug`): craft, draping and care articles from `pages/Journal/articles.ts`, with Article JSON-LD, sitemap and llms.txt entries, linked from the Nav and Footer.
+- 13 Dec 2026: Amazon buy buttons on 21 dupatta colours (from the products repo; gota Yellow and bandhani Black wait until Amazon shows them again).
 - 15 Nov 2026: "Tell me when it's back" WhatsApp button on sold-out colours; Content Security Policy (vite.config.ts); two more Journal articles; per-colour descriptions, marketplace return terms (Flipkart 10 days, free pickup; Meesho 7 days) and Meesho's free delivery in product structured data and on Shipping & returns; Meesho's shopper-facing price (`customer_price`) instead of the price we set.

@@ -40,7 +40,7 @@ Both use `usePageProduct()` (`src/hooks/`) to pre-fill a message. On a product p
 
 ## BuyButtons: the store rule
 
-`<BuyButtons links prices sku compact />` shows a store **only when `links` has a URL for it**. The first live store is `btn-primary`, the rest `btn-secondary`; links open in a new tab. When the stores charge different prices, each button shows its own price. A store with no link for this piece shows as "{Store} — coming soon" **only if** Kalaf sells something else there (`SOLD_ON` in `src/data/catalog.ts`; today: the pant on Meesho). A store nothing is live on is never shown, which is how Amazon stays hidden. Clicks fire Clarity's `buy_click` event via `trackBuyClick` from `src/analytics.ts` (no-op without a Clarity ID, never blocks the link). Links come from the catalog only; never hand-type a marketplace URL.
+`<BuyButtons links prices sku compact />` shows a store **only when `links` has a URL for it**. The first live store is `btn-primary`, the rest `btn-secondary`; links open in a new tab. When the stores charge different prices, each button shows its own price. A store with no link for this piece shows as "{Store} — coming soon" **only if** Kalaf sells something else there (`SOLD_ON` in `src/data/catalog.ts`; today: the pant on Meesho). A store nothing is live on is never shown (Amazon shows only on dupattas, which have Amazon links). Clicks fire Clarity's `buy_click` event via `trackBuyClick` from `src/analytics.ts` (no-op without a Clarity ID, never blocks the link). Links come from the catalog only; never hand-type a marketplace URL.
 
 ## PolicyLayout
 

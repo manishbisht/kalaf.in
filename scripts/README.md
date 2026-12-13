@@ -21,11 +21,11 @@ Use the products repo's venv, which has Pillow; `ffmpeg` must be on `PATH` (the 
 
 **`PRODUCTS` dict** (top of the script): website-only fields per product code, in display order: URL `handle`, `collection`, and optionally `title` (beats the products repo's `short_name`/`name`), `description` (used only when the products repo has none) and `links` overrides. To add a product, add it here. Features come from `features` or `flipkart_key_features`, care from `material_care`, the size chart, sizes, stock and `dispatch_days` from the product and variant JSON.
 
-**Buy links**: a store gets a link only when the products repo has a `url` for it **and** its `status` doesn't match `NOT_LIVE` (blocked / removed / delisted / inactive / suspended). So listings that are blocked or pulled never show a button (the pants' Meesho listing is blocked; nothing is live on Amazon). Each variant's `prices` holds each live store's price and `price` is the lowest. A store's price is its `customer_price` when the products repo records one (what the shopper sees: Meesho adds its own fee, about ₹74, on top of the price we set), else its `price`. Recheck `customer_price` on the live listings when prices change; offers "applied for you" on one account don't count.
+**Buy links**: a store gets a link only when the products repo has a `url` for it **and** its `status` doesn't match `NOT_LIVE` (blocked / removed / delisted / inactive / suspended). So listings that are blocked or pulled never show a button (the pants' Meesho listing is blocked; Amazon is live for dupattas only). Each variant's `prices` holds each live store's price and `price` is the lowest. A store's price is its `customer_price` when the products repo records one (what the shopper sees: Meesho adds its own fee, about ₹74, on top of the price we set), else its `price`. Recheck `customer_price` on the live listings when prices change; offers "applied for you" on one account don't count.
 
 **Link overrides**: `"links"` in a `PRODUCTS` entry replaces a store's URL, but only while that store is live in the products repo. The pant (`PNT`) uses `{"flipkart": "https://pants.kalaf.in/kalaf.in"}`, the owner's own link (12 Nov 2026), for every colour. Because it covers every size, the pant's `sizeLinks` is empty and the product page shows sizes as information only. Remove the override to go back to per-size Flipkart pages (`sizes.*.flipkart_url`), where choosing a size switches the Flipkart link.
 
-Never hand-add an Amazon link: the owner asked (2 Nov 2026) for nothing to be live on Amazon.
+Never hand-add an Amazon link: Amazon links come from the products repo (`https://www.amazon.in/dp/<ASIN>`), added there on the owner's ask of 13 Dec 2026 for the dupattas.
 
 ## prerender.mjs
 
@@ -84,14 +84,14 @@ Three layers, all run by CI (`ci.yml` on pull requests, `deploy.yml` before depl
 
 **How the browser tests run.** `playwright.config.ts` starts `e2e/serve.mjs`, a dependency-free static server that answers like GitHub Pages: the exact file, then `<path>.html`, then `<path>/index.html`, else `404.html` with status 404 (port 4317, `E2E_PORT` to change). `e2e/fixtures.ts` stubs every request that leaves that server (fonts, Clarity) with an empty response and collects console errors. The `desktop` project runs every spec except `*.mobile.spec.ts`; the `mobile` project (Pixel 7 emulated in Chromium) runs `*.mobile.spec.ts` and `hydration.spec.ts`. The suite takes about 10 seconds.
 
-| Spec                          | Checks                                                                                                                                          |
-| ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| `hydration.spec.ts`           | Home, shop, a product, FAQ, a journal article, `/links` and `/links/` hydrate with no console errors (React's #418/#423/#425 included).         |
-| `old-urls.spec.ts`            | Old `/#/…` hash links and the old cotton-linen trousers handle land on the current URL with the colour kept.                                    |
-| `shop-filters.mobile.spec.ts` | The phone filter drawer: fills the screen, scrolls, keeps Tab inside, filters the grid and the URL, Esc closes and refocuses the toggle.        |
-| `product.spec.ts`             | Colour picker updates URL and title; the lightbox (arrows, Esc, focus); buy links go to Flipkart/Meesho/pants.kalaf.in in a new tab; no Amazon. |
-| `whatsapp.spec.ts`            | The WhatsApp badge's message names the product and colour; the badge is hidden on `/links`.                                                     |
-| `navigation.spec.ts`          | Home → shop → product → footer FAQ without a reload, landing at the top, with the title and canonical updated.                                  |
-| `not-found.spec.ts`           | Unknown URLs return 404 and show the NotFound page with `noindex`.                                                                              |
+| Spec                          | Checks                                                                                                                                                               |
+| ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `hydration.spec.ts`           | Home, shop, a product, FAQ, a journal article, `/links` and `/links/` hydrate with no console errors (React's #418/#423/#425 included).                              |
+| `old-urls.spec.ts`            | Old `/#/…` hash links and the old cotton-linen trousers handle land on the current URL with the colour kept.                                                         |
+| `shop-filters.mobile.spec.ts` | The phone filter drawer: fills the screen, scrolls, keeps Tab inside, filters the grid and the URL, Esc closes and refocuses the toggle.                             |
+| `product.spec.ts`             | Colour picker updates URL and title; the lightbox (arrows, Esc, focus); buy links go to Flipkart/Meesho/Amazon/pants.kalaf.in in a new tab; Amazon only on dupattas. |
+| `whatsapp.spec.ts`            | The WhatsApp badge's message names the product and colour; the badge is hidden on `/links`.                                                                          |
+| `navigation.spec.ts`          | Home → shop → product → footer FAQ without a reload, landing at the top, with the title and canonical updated.                                                       |
+| `not-found.spec.ts`           | Unknown URLs return 404 and show the NotFound page with `noindex`.                                                                                                   |
 
 A test for a known bug is marked `test.fixme` with a comment saying what's wrong; remove the `.fixme` once it's fixed. On a CI failure the Playwright report and traces are attached to the run as the `playwright-report` artifact (`node_modules/.bin/playwright show-report` / `show-trace` to open them locally).

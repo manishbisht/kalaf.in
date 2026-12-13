@@ -29,8 +29,8 @@ describe("readSelection", () => {
     });
 
     it("ignores values no piece has, like a store nothing is sold on", () => {
-        expect(readSelection(params("?store=Amazon"))).toEqual({});
-        expect(readSelection(params("?store=Amazon,Flipkart"))).toEqual({
+        expect(readSelection(params("?store=Etsy"))).toEqual({});
+        expect(readSelection(params("?store=Etsy,Flipkart"))).toEqual({
             store: ["Flipkart"],
         });
         expect(readSelection(params("?colour=Chartreuse"))).toEqual({});
@@ -158,12 +158,13 @@ describe("facetOptions", () => {
         expect(total).toBe(pants.length);
     });
 
-    it("never offers a store nothing is live on", () => {
+    it("offers exactly the stores something is live on", () => {
         const values = facetOptions(LISTING, group("store"), {}).map(
             (o) => o.value
         );
-        expect(values).not.toContain("Amazon");
         expect(values).toContain("Flipkart");
+        expect(values).toContain("Amazon");
+        expect(values).not.toContain("Etsy");
     });
 });
 

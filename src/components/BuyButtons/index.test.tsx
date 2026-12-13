@@ -52,12 +52,22 @@ describe("BuyButtons", () => {
         expect(soon.getAttribute("aria-disabled")).toBe("true");
     });
 
-    it("leaves out a store nothing is live on (Amazon) entirely", () => {
-        expect(SOLD_ON).not.toContain("amazon");
+    it("shows Amazon as its own button when a piece has an Amazon link", () => {
+        expect(SOLD_ON).toContain("amazon");
         render(
-            <BuyButtons links={{ flipkart: "https://www.flipkart.com/x" }} />
+            <BuyButtons
+                links={{
+                    flipkart: "https://www.flipkart.com/x",
+                    amazon: "https://www.amazon.in/dp/B0TEST0001",
+                }}
+            />
         );
-        expect(screen.queryByText(/Amazon/)).toBeNull();
+        const amazon = links().find((a) =>
+            a.textContent?.includes("Buy on Amazon")
+        );
+        expect(amazon?.getAttribute("href")).toBe(
+            "https://www.amazon.in/dp/B0TEST0001"
+        );
     });
 
     it("ignores empty link values", () => {

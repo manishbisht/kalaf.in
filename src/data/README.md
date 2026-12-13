@@ -21,7 +21,7 @@ Exports:
 - `LISTING`: one `{ product, variant }` per colour, what the shop grids show.
 - `COLLECTIONS`: title, eyebrow, Devanagari word and intro per collection.
 - `findProduct(handle)`: looks up a product, mapping old handles through `OLD_HANDLES` (`cotton-linen-relaxed-trousers` → `cotton-relaxed-trousers`, from when the pant became 100% cotton). Add an entry whenever a handle changes so shared links keep working.
-- `MARKETPLACES` (Flipkart, Meesho, Amazon, in button order), `storeName(id)`, and `SOLD_ON`: stores with a live link for at least one piece. A store not in `SOLD_ON` (Amazon today) appears nowhere on the site; adding it back is a products-repo data change, not a code change.
+- `MARKETPLACES` (Flipkart, Meesho, Amazon, in button order), `storeName(id)`, and `SOLD_ON`: stores with a live link for at least one piece. A store not in `SOLD_ON` appears nowhere on the site (Amazon has been in it since 13 Dec 2026, for dupattas); adding it back is a products-repo data change, not a code change.
 - `isSoldOut(variant)`: only when `stock === 0`; `null` (no count in the products repo) counts as available.
 - `shortColour(variant)`: card-sized colour name ("Multicolour Green Yellow Red" → "Green/Yellow/Red").
 - `formatRupees(n)` (`₹1,000`, en-IN grouping) and `percentOff(price, mrp)`.

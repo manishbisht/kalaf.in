@@ -23,7 +23,7 @@ Everything that goes in a page's `<head>` plus the site-wide text files for craw
 
 - Titles end with ` · Kalaf` (except home). Canonical is `https://kalaf.in<path>` with no query string; `url` keeps `?colour=` so a shared colour link previews that colour.
 - `og:image` defaults to `/og-image.jpg`; product pages use the variant's photo. The Organization logo is `/icon-512.png`.
-- Store names in descriptions come from live links only, so Amazon never appears.
+- Store names in descriptions come from live links only, so Amazon appears for dupattas and not for the pant.
 
 ## Prerender and crawler files
 

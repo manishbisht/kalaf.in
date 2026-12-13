@@ -18,7 +18,7 @@ edited photos and videos are processed. Pass --force to redo everything.
 
 A marketplace link is only published when the products repo has a `url` for it
 and its status doesn't say the listing is blocked or removed, so listings still
-in QC, blocked or pulled (like Amazon) never show a buy button.
+in QC, blocked, pulled or search-suppressed (no url) never show a buy button.
 """
 
 import hashlib

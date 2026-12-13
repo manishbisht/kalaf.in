@@ -111,16 +111,17 @@ describe("catalog.json", () => {
         });
     });
 
-    it("has nothing live on Amazon", () => {
-        const onAmazon = VARIANTS.filter(({ v }) => v.links.amazon).map(
-            ({ v }) => v.sku
-        );
-        expect(
-            onAmazon,
-            "The owner asked (2 Nov 2026) for nothing to be live on Amazon for now. " +
-                "If that has changed, update this test; otherwise remove the Amazon " +
-                "URL from the products repo or mark it not live, and re-sync."
-        ).toEqual([]);
+    it("links Amazon only for dupattas, to the plain amazon.in product page", () => {
+        // The owner asked (13 Dec 2026) for Amazon buy links on the dupattas
+        // live there. The pant isn't on Amazon. Links carry no tracking or
+        // session parameters: just https://www.amazon.in/dp/<ASIN>.
+        each(VARIANTS, ({ product, v }) => {
+            if (!v.links.amazon) return;
+            expect(product.collection, v.sku).toBe("dupattas");
+            expect(v.links.amazon, v.sku).toMatch(
+                /^https:\/\/www\.amazon\.in\/dp\/B0[A-Z0-9]{8}$/
+            );
+        });
     });
 
     it("every live buy link is https", () => {
@@ -178,12 +179,14 @@ function gstinCheckDigit(gstin: string) {
 }
 
 describe("business.json", () => {
-    it("has a return window for every marketplace we link to", () => {
+    // Amazon's return window on our listings hasn't been checked yet, so it
+    // has none; the site then simply states no return terms for Amazon.
+    it("has a return window for every marketplace we link to (except Amazon, unchecked)", () => {
         const stores = new Set(
             PRODUCTS.flatMap((p) =>
                 p.variants.flatMap((v) =>
                     Object.entries(v.links)
-                        .filter(([, link]) => link)
+                        .filter(([store, link]) => link && store !== "amazon")
                         .map(([store]) => store)
                 )
             )

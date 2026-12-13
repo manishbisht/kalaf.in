@@ -14,7 +14,6 @@ describe("FAQ answers", () => {
             expect(q, q).toMatch(/\?$/);
             expect(a.length, q).toBeGreaterThan(20);
             expect(a, q).not.toMatch(/undefined|null|NaN|\$\{/);
-            expect(a, q).not.toMatch(/Amazon/i);
         }
     });
 
@@ -36,7 +35,7 @@ describe("FAQ answers", () => {
     it("name the stores each collection is sold on, and how to reach us", () => {
         expect(answer(/Where can I buy/)).toMatch(/pant is sold on Flipkart/);
         expect(answer(/Where can I buy/)).toMatch(
-            /dupattas on Flipkart or Meesho/
+            /dupattas on Flipkart, Meesho or Amazon/
         );
         expect(answer(/contact/)).toContain(BRAND.email);
         expect(answer(/based/)).toContain(BRAND.legalName);
