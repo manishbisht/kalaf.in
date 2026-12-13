@@ -9,17 +9,17 @@ Everything that goes in a page's `<head>` plus the site-wide text files for craw
 
 ## What each page gets
 
-| Path                   | Title / description from                               | JSON-LD                                                                                       |
-| ---------------------- | ------------------------------------------------------ | --------------------------------------------------------------------------------------------- |
-| `/`                    | `HOME`                                                 | Organization (legal name, GSTIN, address, socials) + WebSite                                  |
-| `/products`            | `SHOP_ALL`                                             | ItemList + BreadcrumbList                                                                     |
-| `/collections/:handle` | `COLLECTION_HEAD`; image = first photo                 | ItemList + BreadcrumbList                                                                     |
-| `/products/:handle`    | built from the catalog (title, colour, price, stores)  | ProductGroup (every colour, offers per store with the store's return window) + BreadcrumbList |
-| `/faq`                 | `STATIC_PAGES`                                         | FAQPage (questions and answers from `pages/Faq/data.ts`)                                      |
-| policy / guide pages   | `STATIC_PAGES`                                         | none                                                                                          |
-| `/journal`             | `JOURNAL` (description = `JOURNAL_INTRO`)              | ItemList of articles + BreadcrumbList                                                         |
-| `/journal/:slug`       | the article's title and description; image = its photo | Article (author/publisher Organization Kalaf) + BreadcrumbList                                |
-| anything else          | `notFoundSeo` (`noindex`)                              | none                                                                                          |
+| Path                   | Title / description from                               | JSON-LD                                                                                                                                                                                  |
+| ---------------------- | ------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/`                    | `HOME`                                                 | Organization (legal name, GSTIN, address, socials) + WebSite                                                                                                                             |
+| `/products`            | `SHOP_ALL`                                             | ItemList + BreadcrumbList                                                                                                                                                                |
+| `/collections/:handle` | `COLLECTION_HEAD`; image = first photo                 | ItemList + BreadcrumbList                                                                                                                                                                |
+| `/products/:handle`    | built from the catalog (title, colour, price, stores)  | ProductGroup (every colour, and for the pant every colour in every waist size with its own Flipkart page; offers per store with the store's return window and delivery) + BreadcrumbList |
+| `/faq`                 | `STATIC_PAGES`                                         | FAQPage (questions and answers from `pages/Faq/data.ts`)                                                                                                                                 |
+| policy / guide pages   | `STATIC_PAGES`                                         | none                                                                                                                                                                                     |
+| `/journal`             | `JOURNAL` (description = `JOURNAL_INTRO`)              | ItemList of articles + BreadcrumbList                                                                                                                                                    |
+| `/journal/:slug`       | the article's title and description; image = its photo | Article (author/publisher Organization Kalaf) + BreadcrumbList                                                                                                                           |
+| anything else          | `notFoundSeo` (`noindex`)                              | none                                                                                                                                                                                     |
 
 - Titles end with ` · Kalaf` (except home). Canonical is `https://kalaf.in<path>` with no query string; `url` keeps `?colour=` so a shared colour link previews that colour.
 - `og:image` defaults to `/og-image.jpg`; product pages use the variant's photo. The Organization logo is `/icon-512.png`.
@@ -42,5 +42,5 @@ Add its path to `STATIC_PAGES` with a `title` (no suffix) and a `description` (~
 ## Google's structured-data warnings we leave on purpose
 
 - **`aggregateRating` / `review`** (Product snippets): there are no reviews on kalaf.in, and Google doesn't allow marking up reviews from Flipkart or Meesho as ours. Don't add them.
-- **`shippingDetails`** (Merchant listings): Google requires a fixed `shippingRate`, so an offer gets one only when the products repo's `marketplace_delivery` has that store's charge (Meesho: ₹0 as of 15 Nov 2026). Flipkart's charge isn't known, so its offers have none. Transit time is the marketplace's, so `deliveryTime` has only our handling (dispatch) time.
+- **`shippingDetails`** (Merchant listings): Google requires a fixed `shippingRate`, so an offer gets one only when the products repo's `marketplace_delivery` has that store's charge: Meesho ₹0 (15 Nov 2026), Flipkart ₹0 (13 Dec 2026: no charge on the buyer page; Seller Hub builds the delivery fee into the listing price) and Amazon ₹0 (13 Dec 2026, Seller Central shipping settings). Transit time is the marketplace's, so `deliveryTime` has only our handling (dispatch) time.
 - **`returnFees` / `returnMethod`**: set only where the marketplace states them (Flipkart: free, picked up). Meesho's aren't stated, so its offers leave them out.

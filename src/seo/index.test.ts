@@ -168,84 +168,105 @@ function expectProductJsonLd(ld: Json[], v: Variant, _pageUrl: string) {
     const group = ofType(ld, "ProductGroup")!;
     expect(group["@context"]).toBe("https://schema.org");
     expect(group.brand).toEqual({ "@type": "Brand", name: "Kalaf" });
-    expect(group.variesBy).toBe("https://schema.org/color");
-    const variants = group.hasVariant as Json[];
-    // Every colour of the piece is listed, each as its own Product.
-    expect(variants.length).toBeGreaterThan(0);
-    variants.forEach((x) => expect(x["@type"]).toBe("Product"));
-    const product = variants.find((x) => x.sku === v.sku)!;
-    expect(product, `variant ${v.sku}`).toBeDefined();
-    expect(product.color).toBe(v.colour);
-    // Google's merchant listings flag a variant without its own description.
-    expect(product.description).toEqual(expect.any(String));
-    expect((product.description as string).length).toBeGreaterThan(20);
-    expect(product.url).toMatch(
-        new RegExp(`^https://kalaf\\.in/products/.+\\?colour=${v.colourCode}$`)
+    const piece = PRODUCTS.find((p) =>
+        p.variants.some((x) => x.sku === v.sku)
+    )!;
+    // Pants vary by colour and waist size; dupattas by colour only.
+    expect(group.variesBy).toEqual(
+        piece.sizes.length
+            ? ["https://schema.org/color", "https://schema.org/size"]
+            : "https://schema.org/color"
     );
-    const images = product.image as string[];
-    expect(images).toHaveLength(v.images.length);
-    images.forEach((src) => expect(src).toMatch(/^https:\/\/kalaf\.in\//));
+    const variants = group.hasVariant as Json[];
+    // Every colour (and size) of the piece is listed, each as its own Product.
+    expect(variants).toHaveLength(
+        piece.variants.length * Math.max(1, piece.sizes.length)
+    );
+    variants.forEach((x) => expect(x["@type"]).toBe("Product"));
+    const sizes: (string | undefined)[] = piece.sizes.length
+        ? piece.sizes
+        : [undefined];
+    for (const size of sizes) {
+        const sku = size ? `${v.sku}_${size}` : v.sku;
+        const product = variants.find((x) => x.sku === sku)!;
+        expect(product, `variant ${sku}`).toBeDefined();
+        expect(product.size).toBe(size);
+        expect(product.color).toBe(v.colour);
+        // Google's merchant listings flag a variant without its own description.
+        expect(product.description).toEqual(expect.any(String));
+        expect((product.description as string).length).toBeGreaterThan(20);
+        expect(product.url).toMatch(
+            new RegExp(
+                `^https://kalaf\\.in/products/.+\\?colour=${v.colourCode}$`
+            )
+        );
+        const images = product.image as string[];
+        expect(images).toHaveLength(v.images.length);
+        images.forEach((src) => expect(src).toMatch(/^https:\/\/kalaf\.in\//));
 
-    const offers = product.offers as Offer[];
-    const live = Object.entries(v.links).filter(([, link]) => link);
-    expect(offers).toHaveLength(live.length);
-    for (const [store, link] of live) {
-        const offer = offers.find((o) => o.url === link);
-        expect(offer, `offer for ${store}`).toBeDefined();
-        expect(offer!.priceCurrency).toBe("INR");
-        const price = v.prices[store as keyof Variant["prices"]] ?? v.price;
-        expect(offer!.price).toBe(price.toFixed(2));
-        // The marketplace's return terms, as shown on its listing: the
-        // window always, the fee and method only where it states them.
-        const returns =
-            BUSINESS.marketplace_returns[
-                store as keyof typeof BUSINESS.marketplace_returns
-            ]!;
-        expect(offer!.hasMerchantReturnPolicy).toEqual({
-            "@type": "MerchantReturnPolicy",
-            applicableCountry: "IN",
-            returnPolicyCategory:
-                "https://schema.org/MerchantReturnFiniteReturnWindow",
-            merchantReturnDays: returns.return_days,
-            ...(returns.return_fees === "free"
-                ? { returnFees: "https://schema.org/FreeReturn" }
-                : {}),
-            ...(returns.return_method === "pickup"
-                ? { returnMethod: "https://schema.org/ReturnByMail" }
-                : {}),
-        });
-        // Shipping only where the store's delivery charge is known.
-        const delivery =
-            BUSINESS.marketplace_delivery[
-                store as keyof typeof BUSINESS.marketplace_delivery
-            ];
-        if (!delivery) {
-            expect(offer!.shippingDetails).toBeUndefined();
-        } else {
-            const product = PRODUCTS.find((p) =>
-                p.variants.some((x) => x.sku === v.sku)
-            )!;
-            expect(offer!.shippingDetails).toEqual({
-                "@type": "OfferShippingDetails",
-                shippingRate: {
-                    "@type": "MonetaryAmount",
-                    value: delivery.delivery_charge,
-                    currency: "INR",
-                },
-                shippingDestination: {
-                    "@type": "DefinedRegion",
-                    addressCountry: "IN",
-                },
-                deliveryTime: {
-                    "@type": "ShippingDeliveryTime",
-                    handlingTime: {
-                        "@type": "QuantitativeValue",
-                        minValue: 0,
-                        maxValue: product.dispatchDays,
-                        unitCode: "DAY",
-                    },
-                },
+        const offers = product.offers as Offer[];
+        const live = Object.entries(v.links).filter(([, link]) => link);
+        expect(offers).toHaveLength(live.length);
+        for (const [store, link] of live) {
+            const url =
+                (size && store === "flipkart" && v.sizeLinks?.[size]) || link;
+            const offer = offers.find((o) => o.url === url);
+            expect(offer, `offer for ${store}`).toBeDefined();
+            expect(offer!.priceCurrency).toBe("INR");
+            const price = v.prices[store as keyof Variant["prices"]] ?? v.price;
+            expect(offer!.price).toBe(price.toFixed(2));
+            // The marketplace's return terms, as shown on its listing: the
+            // window always, the fee and method only where it states them.
+            const returns =
+                BUSINESS.marketplace_returns[
+                    store as keyof typeof BUSINESS.marketplace_returns
+                ]!;
+            expect(offer!.hasMerchantReturnPolicy).toEqual({
+                "@type": "MerchantReturnPolicy",
+                applicableCountry: "IN",
+                returnPolicyCategory:
+                    "https://schema.org/MerchantReturnFiniteReturnWindow",
+                merchantReturnDays: returns.return_days,
+                ...(returns.return_fees === "free"
+                    ? { returnFees: "https://schema.org/FreeReturn" }
+                    : {}),
+                ...(returns.return_method === "pickup"
+                    ? { returnMethod: "https://schema.org/ReturnByMail" }
+                    : {}),
             });
+            // Shipping only where the store's delivery charge is known.
+            const delivery =
+                BUSINESS.marketplace_delivery[
+                    store as keyof typeof BUSINESS.marketplace_delivery
+                ];
+            if (!delivery) {
+                expect(offer!.shippingDetails).toBeUndefined();
+            } else {
+                const product = PRODUCTS.find((p) =>
+                    p.variants.some((x) => x.sku === v.sku)
+                )!;
+                expect(offer!.shippingDetails).toEqual({
+                    "@type": "OfferShippingDetails",
+                    shippingRate: {
+                        "@type": "MonetaryAmount",
+                        value: delivery.delivery_charge,
+                        currency: "INR",
+                    },
+                    shippingDestination: {
+                        "@type": "DefinedRegion",
+                        addressCountry: "IN",
+                    },
+                    deliveryTime: {
+                        "@type": "ShippingDeliveryTime",
+                        handlingTime: {
+                            "@type": "QuantitativeValue",
+                            minValue: 0,
+                            maxValue: product.dispatchDays,
+                            unitCode: "DAY",
+                        },
+                    },
+                });
+            }
         }
     }
 

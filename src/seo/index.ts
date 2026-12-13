@@ -311,8 +311,14 @@ function productSeo(product: Product, colour: string | null): SeoData {
         brand: { "@type": "Brand", name: BRAND.name },
         ...(product.fabric ? { material: product.fabric } : {}),
         url: absolute(path),
-        variesBy: "https://schema.org/color",
-        hasVariant: product.variants.map((v) => variantJsonLd(product, v)),
+        variesBy: sized(product)
+            ? ["https://schema.org/color", "https://schema.org/size"]
+            : "https://schema.org/color",
+        hasVariant: product.variants.flatMap((v) =>
+            sized(product)
+                ? product.sizes.map((size) => variantJsonLd(product, v, size))
+                : [variantJsonLd(product, v)]
+        ),
     };
 
     return base(path, title + SUFFIX, description, {
@@ -330,21 +336,30 @@ function productSeo(product: Product, colour: string | null): SeoData {
     });
 }
 
-function variantJsonLd(product: Product, v: Variant): JsonLd {
+// Pants come in waist sizes, each its own Flipkart page: every colour and
+// size is then its own variant, so search engines see the sizes too.
+function sized(product: Product) {
+    return product.sizes.length > 0;
+}
+
+function variantJsonLd(product: Product, v: Variant, size?: string): JsonLd {
     const inStock = v.stock === null || v.stock > 0;
+    const which = size ? `${v.colour}, size ${size}` : v.colour;
     return {
         "@type": "Product",
-        name: `${product.title} — ${v.colour}`,
+        name: `${product.title} — ${which}`,
         // Google's merchant listings want a description on each variant,
         // not only on the group.
-        description: `${product.title} in ${v.colour}. ${product.description}`,
-        sku: v.sku,
+        description: `${product.title} in ${which}. ${product.description}`,
+        sku: size ? `${v.sku}_${size}` : v.sku,
         color: v.colour,
+        ...(size ? { size } : {}),
         image: v.images.map((img) => absolute(img.srcLarge)),
         url: absolute(productPath(product.handle, v.colourCode)),
         offers: liveStores(v).map(([id, link]) => ({
             "@type": "Offer",
-            url: link,
+            // A size's own page where the store has one (Flipkart).
+            url: (size && id === "flipkart" && v.sizeLinks?.[size]) || link,
             priceCurrency: "INR",
             price: (v.prices[id as keyof Variant["prices"]] ?? v.price).toFixed(
                 2

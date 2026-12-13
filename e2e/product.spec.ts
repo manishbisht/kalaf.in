@@ -76,13 +76,13 @@ test("buy buttons are real store links that open in a new tab", async ({
         for (const link of await buy.all()) {
             await expect(link).toHaveAttribute(
                 "href",
-                /^https:\/\/(www\.flipkart\.com|www\.meesho\.com|pants\.kalaf\.in)\//
+                /^https:\/\/(www\.flipkart\.com|www\.meesho\.com|www\.amazon\.in)\//
             );
             await expect(link).toHaveAttribute("target", "_blank");
             await expect(link).toHaveAttribute("rel", /\bnoopener\b/);
         }
     }
-    // The dupatta is on both stores; the pants link to the owner's page.
+    // The dupatta is on both stores; the pants link to their Flipkart page.
     await page.goto(DUPATTA);
     await expect(
         page.getByRole("link", { name: /^Buy on Flipkart/ })
@@ -93,13 +93,15 @@ test("buy buttons are real store links that open in a new tab", async ({
     await page.goto(PANTS);
     await expect(
         page.getByRole("link", { name: /^Buy on Flipkart/ })
-    ).toHaveAttribute("href", /^https:\/\/pants\.kalaf\.in\//);
+    ).toHaveAttribute("href", /^https:\/\/www\.flipkart\.com\/product\//);
 });
 
 test("dupattas link to their Amazon page; the pant has no Amazon button", async ({
     page,
 }) => {
-    await page.goto(DUPATTA);
+    // Bandhani Red is live on Amazon (the page opens on Black, which
+    // Amazon has hidden from search for now).
+    await page.goto(`${DUPATTA}?colour=RED`);
     await expect(
         page.getByRole("link", { name: /^Buy on Amazon/ })
     ).toHaveAttribute("href", /^https:\/\/www\.amazon\.in\/dp\/B0[A-Z0-9]{8}$/);

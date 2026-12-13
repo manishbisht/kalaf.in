@@ -3,6 +3,9 @@
 
 import raw from "./business.json";
 
+// The stores Kalaf sells on.
+type MarketplaceId = "flipkart" | "meesho" | "amazon";
+
 export type Business = {
     legal_name: string;
     trade_name: string;
@@ -25,7 +28,7 @@ export type Business = {
     // return_fees / return_method only where the marketplace states them.
     marketplace_returns: Partial<
         Record<
-            "flipkart" | "meesho",
+            MarketplaceId,
             {
                 return_days: number;
                 checked: string;
@@ -36,10 +39,7 @@ export type Business = {
     >;
     // Delivery charge (₹) a marketplace shows on our listings, where known.
     marketplace_delivery: Partial<
-        Record<
-            "flipkart" | "meesho",
-            { delivery_charge: number; checked: string }
-        >
+        Record<MarketplaceId, { delivery_charge: number; checked: string }>
     >;
 };
 

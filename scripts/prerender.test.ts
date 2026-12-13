@@ -17,6 +17,7 @@ type Catalog = {
     products: {
         handle: string;
         title: string;
+        sizes: string[];
         variants: { sku: string }[];
     }[];
 };
@@ -78,7 +79,7 @@ describe.skipIf(!built && !required)("prerendered dist/", () => {
         }
     });
 
-    it("each product page has its title and a ProductGroup with every colour", () => {
+    it("each product page has its title and a ProductGroup with every colour (and size)", () => {
         for (const p of catalog.products) {
             const html = read(`products/${p.handle}.html`);
             expect(html).toContain(
@@ -91,8 +92,12 @@ describe.skipIf(!built && !required)("prerendered dist/", () => {
                 sku: string;
                 offers: unknown[];
             }[];
+            // Pants list every colour in every waist size (PNT_WH_32).
+            const skus = p.variants.flatMap((v) =>
+                p.sizes.length ? p.sizes.map((s) => `${v.sku}_${s}`) : [v.sku]
+            );
             expect(variants.map((v) => v.sku).sort(), p.handle).toEqual(
-                p.variants.map((v) => v.sku).sort()
+                skus.sort()
             );
             for (const v of variants) {
                 expect(v.offers.length, v.sku).toBeGreaterThan(0);

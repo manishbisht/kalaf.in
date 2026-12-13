@@ -27,9 +27,17 @@
     }
   },
   "marketplace_delivery": {
+    "flipkart": {
+      "delivery_charge": 0,
+      "checked": "2026-12-13"
+    },
     "meesho": {
       "delivery_charge": 0,
       "checked": "2026-11-15"
+    },
+    "amazon": {
+      "delivery_charge": 0,
+      "checked": "2026-12-13"
     }
   }
 }

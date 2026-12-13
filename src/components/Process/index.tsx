@@ -23,30 +23,32 @@ const DISPATCH =
         ? `${Math.max(...DAYS)}`
         : `${Math.min(...DAYS)}–${Math.max(...DAYS)}`;
 
+// Each step's words describe the piece in its own photo (13 Dec 2026: the
+// owner saw pant photos beside dupatta details).
 const PROCESS: ProcessItem[] = [
     {
         ...photo("PNT", "BE", 6),
         step: "01",
         label: "The cloth",
-        body: "100% cotton for the pant. Art silk (taffeta) and light chiffon for the dupattas.",
+        body: "The pant is 100% cotton: soft, breathable and cool enough for a Jaipur summer.",
     },
     {
         ...photo("DUA", "GR", 1),
         step: "02",
         label: "The dye",
-        body: "Bandhani and leheriya are tie-dyed, so every dupatta's pattern varies a little from the next.",
+        body: "Our dupattas are art silk (taffeta) or light chiffon, tie-dyed in bandhani and leheriya, so every pattern varies a little from the next.",
     },
     {
         ...photo("PNT", "BK", 4),
         step: "03",
         label: "The details",
-        body: "An elastic waist with a button and zip fly on the pant. A gota border on many of the dupattas.",
+        body: "An elastic waist all the way round, with a front button and zip fly.",
     },
     {
         ...photo("DUCHI", "YEL", 3),
         step: "04",
         label: "Sent from Jaipur",
-        body: `We pack every order ourselves and dispatch it within ${DISPATCH} working days.`,
+        body: `Many of our dupattas carry a gota border. We pack every order ourselves and dispatch it within ${DISPATCH} working days.`,
     },
 ];
 

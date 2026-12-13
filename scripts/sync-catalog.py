@@ -48,10 +48,9 @@ PRODUCTS = {
         # 100% cotton; src/data/catalog.ts redirects the old handle.
         "handle": "cotton-relaxed-trousers",
         "collection": "pants",
-        # Owner's own link for every "Buy on Flipkart" pants button (12 Nov
-        # 2026). Replaces the per-colour/per-size Flipkart pages; only used
-        # while the products repo shows the Flipkart listing as live.
-        "links": {"flipkart": "https://pants.kalaf.in/kalaf.in"},
+        # 12 Nov 2026 to 13 Dec 2026 every pants "Buy on Flipkart" button
+        # went to the owner's pants.kalaf.in link. On 13 Dec he asked for the
+        # real Flipkart pages instead: one per colour and size (sizeLinks).
     },
     "DUAG": {
         "handle": "bandhani-dupatta-gota-border",
