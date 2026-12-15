@@ -19,9 +19,8 @@ const DAY_RANGE = FASTEST === SLOWEST ? `${FASTEST}` : `${FASTEST}–${SLOWEST}`
 
 // "When we last checked (13 Dec 2026), our listings showed a 10-day return on
 // Flipkart and a 7-day return on Meesho. " from the products repo; the same
-// numbers go in the product pages' structured data (src/seo). Amazon's window
-// couldn't be checked, so the text says it follows Amazon's policy and no
-// number is stated for it.
+// numbers go in the product pages' structured data (src/seo). Without an
+// Amazon entry the text says Amazon returns follow Amazon's own policy.
 const MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ");
 
 // " Meesho shows no delivery charge on our dupattas (checked 15 Nov 2026)."
@@ -48,13 +47,22 @@ function returnWindows() {
         r.flipkart &&
             `a ${r.flipkart.return_days}-day return on Flipkart${r.flipkart.return_method === "pickup" && r.flipkart.return_fees === "free" ? " (picked up from you, with no return fee)" : ""}`,
         r.meesho && `a ${r.meesho.return_days}-day return on Meesho`,
+        r.amazon &&
+            `a ${r.amazon.return_days}-day return on Amazon${r.amazon.return_method === "pickup" ? " (picked up from you)" : ""}`,
     ].filter(Boolean);
-    const checked = [r.flipkart?.checked, r.meesho?.checked]
+    const checked = [r.flipkart?.checked, r.meesho?.checked, r.amazon?.checked]
         .filter((d): d is string => Boolean(d))
         .sort()[0];
     if (!parts.length || !checked) return "";
     const when = formatDate(checked);
-    return `When we last checked (${when}), our listings showed ${parts.join(" and ")}. On Amazon, returns follow Amazon's own policy. `;
+    const list =
+        parts.length > 1
+            ? `${parts.slice(0, -1).join(", ")} and ${parts[parts.length - 1]}`
+            : parts[0];
+    const amazonNote = r.amazon
+        ? ""
+        : " On Amazon, returns follow Amazon's own policy.";
+    return `When we last checked (${when}), our listings showed ${list}.${amazonNote} `;
 }
 
 export const data: PolicyData = {
@@ -63,7 +71,7 @@ export const data: PolicyData = {
     ornament: "नियम",
     summary:
         "Our pant is sold on Flipkart, and our dupattas on Flipkart, Meesho and Amazon. We pack and dispatch from Jaipur; the marketplace delivers and handles returns under its own policy.",
-    updated: "13 Dec 2026",
+    updated: "15 Dec 2026",
     readTime: "2 min read",
     promises: [
         {

@@ -24,6 +24,11 @@
     "meesho": {
       "return_days": 7,
       "checked": "2026-12-13"
+    },
+    "amazon": {
+      "return_days": 10,
+      "checked": "2026-12-15",
+      "return_method": "pickup"
     }
   },
   "marketplace_delivery": {
