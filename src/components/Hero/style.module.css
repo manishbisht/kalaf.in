@@ -171,7 +171,13 @@
     flex-shrink: 0;
 }
 
+.title {
+    margin: 0;
+    font: inherit;
+}
+
 .headline {
+    display: block;
     font-family: var(--font-display);
     font-weight: 600;
     font-size: clamp(56px, 13vw, 220px);

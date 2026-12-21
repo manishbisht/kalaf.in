@@ -1,6 +1,6 @@
 import { Icon } from "../Icons";
 import { Link } from "react-router-dom";
-import { ROUTES } from "../../constants";
+import { BRAND, ROUTES } from "../../constants";
 import { PRODUCTS } from "../../data/catalog";
 import { trackBuyClick, trackClicks } from "../../analytics";
 import { CatalogImage } from "../CatalogImage";
@@ -53,15 +53,18 @@ export function Hero() {
             </div>
 
             <div className={styles.content}>
-                <div className={styles.eyebrow}>
-                    <span className={styles.eyebrowLine} />
-                    One pant. Three colours. Made in Jaipur.
-                </div>
-
-                <h1 className={styles.headline}>
-                    The Cotton
-                    <br />
-                    Pant.
+                {/* The brand name sits in the h1 (through the eyebrow line) so
+                    Google ties "Kalaf" searches to this page. */}
+                <h1 className={styles.title}>
+                    <span className={styles.eyebrow}>
+                        <span className={styles.eyebrowLine} />
+                        {BRAND.name} · One pant. Three colours. Made in Jaipur.
+                    </span>
+                    <span className={styles.headline}>
+                        The Cotton
+                        <br />
+                        Pant.
+                    </span>
                 </h1>
 
                 <div className={styles.ctas}>

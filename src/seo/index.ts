@@ -153,9 +153,9 @@ const COLLECTION_HEAD: Record<
 };
 
 const HOME = {
-    title: `${BRAND.name} — Cotton Trousers & Bandhani Dupattas from Jaipur`,
+    title: `${BRAND.name} Clothing — Cotton Trousers & Dupattas from Jaipur`,
     description:
-        "Kalaf is a Jaipur fashion label: relaxed 100% cotton trousers and bandhani and leheriya dupattas. Buy on Flipkart, Meesho and Amazon.",
+        "Kalaf (kalaf.in) is a clothing brand from Jaipur: relaxed 100% cotton trousers and bandhani and leheriya dupattas. Buy on Flipkart, Meesho and Amazon.",
 };
 
 const SHOP_ALL = {
@@ -215,6 +215,16 @@ function itemList(products: Product[]): JsonLd {
     };
 }
 
+// Other names people use for the brand. "Kalaf" alone is also the Hindi/Urdu
+// word for laundry starch, so "Kalaf Clothing" and the KALAF wordmark used on
+// the marketplaces help Google tell the label apart from the word.
+const ALTERNATE_NAMES = [
+    "KALAF",
+    "Kalaf Clothing",
+    "Kalaf Apparels",
+    "kalaf.in",
+];
+
 function organization(): JsonLd {
     const a = BUSINESS.address;
     return {
@@ -222,7 +232,9 @@ function organization(): JsonLd {
         "@type": "Organization",
         "@id": `${SITE_URL}/#organization`,
         name: BRAND.name,
+        alternateName: ALTERNATE_NAMES,
         legalName: BUSINESS.legal_name,
+        description: HOME.description,
         url: SITE_URL,
         logo: absolute(LOGO),
         email: BUSINESS.email,
@@ -259,6 +271,7 @@ function website(): JsonLd {
         "@type": "WebSite",
         "@id": `${SITE_URL}/#website`,
         name: BRAND.name,
+        alternateName: ALTERNATE_NAMES,
         url: SITE_URL,
         publisher: { "@id": `${SITE_URL}/#organization` },
         inLanguage: "en-IN",
